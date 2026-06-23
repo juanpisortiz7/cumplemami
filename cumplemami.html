@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Feliz Cumpleaños Mami! 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #FF4E8B;
+    --purple: #A855F7;
+    --orange: #FF8C42;
+    --yellow: #FFD93D;
+    --teal: #06D6A0;
+    --blue: #4FC3F7;
+    --white: #FFFFFF;
+    --dark: #1a0a2e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CURSOR PERSONALIZADO */
+  #cursor {
+    width: 18px; height: 18px;
+    background: var(--yellow);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, background 0.3s;
+    box-shadow: 0 0 10px var(--yellow), 0 0 20px var(--yellow);
+    mix-blend-mode: screen;
+  }
+
+  .cursor-trail {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 99998;
+    transform: translate(-50%, -50%);
+    opacity: 0.6;
+    animation: trailFade 0.5s forwards;
+  }
+
+  @keyframes trailFade {
+    to { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+  }
+
+  /* CANVAS CONFETTI */
+  #confetti-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  /* ===== PÁGINA PRINCIPAL ===== */
+  #main-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a0a2e 0%, #2d1b69 30%, #1a0a2e 60%, #2d0a3e 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Fondo animado de burbujas */
+  .bg-bubbles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .bubble {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.15;
+    animation: floatBubble linear infinite;
+  }
+
+  @keyframes floatBubble {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 0.15; }
+    90% { opacity: 0.1; }
+    100% { transform: translateY(-200px) scale(1.2); opacity: 0; }
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 60px 20px 40px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 8px 24px;
+    border-radius: 50px;
+    margin-bottom: 24px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,78,139,0.4); }
+    50% { box-shadow: 0 0 0 15px rgba(255,78,139,0); }
+  }
+
+  .hero-title {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(3rem, 10vw, 7rem);
+    line-height: 1.1;
+    background: linear-gradient(135deg, var(--yellow), var(--orange), var(--pink), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 4px 20px rgba(255,78,139,0.4));
+    animation: titlePop 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  @keyframes titlePop {
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .hero-subtitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--teal);
+    margin-top: 12px;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+
+  .hero-desc {
+    color: rgba(255,255,255,0.7);
+    font-size: 1.1rem;
+    margin-top: 12px;
+    opacity: 0;
+    animation: fadeUp 1s 0.8s forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* MÚSICA */
+  .music-bar {
+    position: fixed;
+    top: 20px; right: 20px;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    padding: 8px 16px;
+  }
+
+  .music-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s;
+  }
+  .music-btn:hover { transform: scale(1.1); }
+
+  .music-waves {
+    display: flex; gap: 3px; align-items: center;
+  }
+  .wave-bar {
+    width: 3px;
+    background: var(--yellow);
+    border-radius: 2px;
+    animation: waveAnim 0.6s ease-in-out infinite alternate;
+  }
+  .wave-bar:nth-child(1) { height: 10px; animation-delay: 0s; }
+  .wave-bar:nth-child(2) { height: 18px; animation-delay: 0.1s; }
+  .wave-bar:nth-child(3) { height: 14px; animation-delay: 0.2s; }
+  .wave-bar:nth-child(4) { height: 20px; animation-delay: 0.3s; }
+  .wave-bar:nth-child(5) { height: 12px; animation-delay: 0.15s; }
+
+  @keyframes waveAnim {
+    to { height: 6px; }
+  }
+  .wave-bar.paused { animation-play-state: paused; height: 4px !important; }
+
+  /* SECCIÓN DE REGALOS */
+  .gifts-section {
+    position: relative;
+    z-index: 10;
+    padding: 20px 20px 80px;
+  }
+
+  .gifts-title {
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: var(--white);
+    margin-bottom: 10px;
+    opacity: 0;
+    animation: fadeUp 1s 1.1s forwards;
+  }
+
+  .gifts-hint {
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.95rem;
+    margin-bottom: 50px;
+    opacity: 0;
+    animation: fadeUp 1s 1.3s forwards;
+  }
+
+  /* GRID DE REGALOS */
+  .gifts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* TARJETA DE REGALO */
+  .gift-card {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+    opacity: 0;
+    animation: cardAppear 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+
+  .gift-card:nth-child(1) { animation-delay: 1.4s; }
+  .gift-card:nth-child(2) { animation-delay: 1.6s; }
+  .gift-card:nth-child(3) { animation-delay: 1.8s; }
+  .gift-card:nth-child(4) { animation-delay: 2.0s; }
+  .gift-card:nth-child(5) { animation-delay: 2.2s; }
+  .gift-card:nth-child(6) { animation-delay: 2.4s; }
+  .gift-card:nth-child(7) { animation-delay: 2.6s; }
+
+  @keyframes cardAppear {
+    from { opacity: 0; transform: translateY(40px) scale(0.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .gift-card:hover {
+    transform: translateY(-10px) scale(1.03);
+  }
+
+  .gift-card-inner {
+    padding: 40px 30px;
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+    position: relative;
+  }
+
+  /* Colores individuales de cada tarjeta */
+  .gift-card.g1 .gift-card-inner { background: linear-gradient(135deg, #FF4E8B, #FF8C42); }
+  .gift-card.g2 .gift-card-inner { background: linear-gradient(135deg, #A855F7, #4FC3F7); }
+  .gift-card.g3 .gift-card-inner { background: linear-gradient(135deg, #06D6A0, #4FC3F7); }
+  .gift-card.g4 .gift-card-inner { background: linear-gradient(135deg, #FFD93D, #FF8C42); }
+  .gift-card.g5 .gift-card-inner { background: linear-gradient(135deg, #FF4E8B, #A855F7); }
+  .gift-card.g6 .gift-card-inner { background: linear-gradient(135deg, #06D6A0, #A855F7); }
+  .gift-card.g7 .gift-card-inner { background: linear-gradient(135deg, #4FC3F7, #06D6A0); }
+
+  .gift-card:hover .gift-card-inner { filter: brightness(1.1); }
+
+  .gift-emoji {
+    font-size: 3.5rem;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    animation: giftBounce 2s ease-in-out infinite;
+  }
+  .gift-card:nth-child(odd) .gift-emoji { animation-delay: 0.3s; }
+  .gift-card:nth-child(3n) .gift-emoji { animation-delay: 0.6s; }
+
+  @keyframes giftBounce {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-8px) rotate(3deg); }
+  }
+
+  .gift-name {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1.2rem;
+    color: white;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .gift-teaser {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.85);
+    font-weight: 600;
+  }
+
+  /* Cinta del regalo */
+  .gift-ribbon {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 100%;
+    background: rgba(255,255,255,0.3);
+    pointer-events: none;
+  }
+  .gift-ribbon::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 3px;
+    background: rgba(255,255,255,0.3);
+  }
+  .gift-bow {
+    position: absolute;
+    top: 12px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.4rem;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Brillo al hover */
+  .gift-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .gift-card:hover::after { opacity: 1; }
+
+  /* ===== PÁGINAS DE REGALO ===== */
+  .gift-page {
+    display: none;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gift-page.active {
+    display: block;
+  }
+
+  /* Botón volver */
+  .back-btn {
+    position: fixed;
+    top: 20px; left: 20px;
+    z-index: 500;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .back-btn:hover { background: rgba(255,255,255,0.25); transform: translateX(-3px); }
+  .back-btn.visible { display: flex; }
+
+  /* ===== REGALO 1: GALERÍA DE FOTOS ===== */
+  #gift-galeria {
+    background: linear-gradient(135deg, #FF4E8B, #FF8C42, #FFD93D);
+    padding: 80px 20px 60px;
+  }
+
+  .gift-page-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .gift-page-emoji {
+    font-size: 5rem;
+    display: block;
+    margin-bottom: 16px;
+    animation: giftBounce 2s ease-in-out infinite;
+  }
+
+  .gift-page-title {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(2rem, 6vw, 4rem);
+    color: white;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+
+  .gift-page-subtitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: rgba(255,255,255,0.9);
+    margin-top: 8px;
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .photo-item {
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  }
+
+  .photo-item:hover { transform: scale(1.05) rotate(1deg); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
+
+  .photo-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .photo-placeholder {
+    width: 100%; height: 100%;
+    background: rgba(255,255,255,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: white;
+    font-weight: 700;
+  }
+
+  .photo-placeholder span:first-child { font-size: 3rem; }
+  .photo-placeholder span:last-child { font-size: 0.85rem; opacity: 0.8; }
+
+  /* Lightbox */
+  #lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 9000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 16px; object-fit: contain; }
+  .lightbox-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: white;
+    border: none;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ===== REGALO 2: SERENATA DE MARIACHIS ===== */
+  #gift-mariachi {
+    background: linear-gradient(135deg, #A855F7, #4FC3F7);
+    padding: 80px 20px 60px;
+    text-align: center;
+  }
+
+  .mariachi-stage {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .mariachi-svg-container {
+    margin: 30px auto;
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .song-card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 24px;
+    padding: 30px;
+    margin: 30px auto;
+    max-width: 500px;
+  }
+
+  .song-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: 8px;
+  }
+
+  .song-artist {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+  }
+
+  .play-btn-big {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--yellow), var(--orange));
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 30px rgba(255,140,66,0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin: 10px auto;
+  }
+  .play-btn-big:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(255,140,66,0.6); }
+
+  .music-note-float {
+    position: absolute;
+    font-size: 2rem;
+    animation: noteFloat 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes noteFloat {
+    0% { transform: translateY(0) rotate(-10deg); opacity: 0.8; }
+    50% { transform: translateY(-40px) rotate(10deg); opacity: 1; }
+    100% { transform: translateY(0) rotate(-10deg); opacity: 0.8; }
+  }
+
+  /* ===== REGALO 3: VIDEO ===== */
+  #gift-video {
+    background: linear-gradient(135deg, #06D6A0, #4FC3F7);
+    padding: 80px 20px 60px;
+    text-align: center;
+  }
+
+  .video-frame {
+    max-width: 700px;
+    margin: 30px auto;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    background: rgba(255,255,255,0.1);
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid rgba(255,255,255,0.3);
+    cursor: pointer;
+    position: relative;
+  }
+
+  .video-frame video {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 21px;
+  }
+
+  .video-placeholder-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    color: white;
+  }
+  .video-placeholder-inner span:first-child { font-size: 5rem; }
+  .video-placeholder-inner p { font-size: 1rem; opacity: 0.85; font-weight: 600; }
+  .video-placeholder-inner small { font-size: 0.8rem; opacity: 0.6; }
+
+  .video-play-overlay {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70px; height: 70px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .video-play-overlay:hover { transform: translate(-50%, -50%) scale(1.1); }
+
+  /* ===== REGALO 4: FLORES DIGITALES ===== */
+  #gift-flores {
+    background: linear-gradient(135deg, #FFD93D, #FF8C42);
+    padding: 80px 20px 60px;
+    text-align: center;
+  }
+
+  #flores-canvas {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    border-radius: 20px;
+  }
+
+  .flores-msg {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 24px 32px;
+    max-width: 500px;
+    margin: 30px auto 0;
+    color: white;
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 1.7;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  /* ===== REGALO 5: CUPÓN ===== */
+  #gift-cupon {
+    background: linear-gradient(135deg, #FF4E8B, #A855F7);
+    padding: 80px 20px 60px;
+    text-align: center;
+  }
+
+  .coupon-container {
+    max-width: 550px;
+    margin: 30px auto;
+  }
+
+  .coupon {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    position: relative;
+  }
+
+  .coupon-top {
+    background: linear-gradient(135deg, #FF4E8B, #A855F7);
+    padding: 30px;
+    color: white;
+    text-align: center;
+  }
+
+  .coupon-top h2 {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+  }
+
+  .coupon-top p { font-size: 1rem; opacity: 0.9; }
+
+  .coupon-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 16px;
+  }
+  .coupon-dots::before,
+  .coupon-dots::after {
+    content: '';
+    flex: 1;
+    border-top: 2px dashed #e0e0e0;
+  }
+  .coupon-dot {
+    width: 24px; height: 24px;
+    background: linear-gradient(135deg, #FF4E8B, #A855F7);
+    border-radius: 50%;
+  }
+
+  .coupon-bottom {
+    padding: 28px 32px;
+    text-align: center;
+  }
+  .coupon-emoji { font-size: 4rem; display: block; margin-bottom: 12px; }
+  .coupon-desc {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #1a0a2e;
+    margin-bottom: 8px;
+  }
+  .coupon-detail {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .coupon-code {
+    background: #f5f0ff;
+    border: 2px dashed var(--purple);
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1.3rem;
+    color: var(--purple);
+    letter-spacing: 4px;
+    display: inline-block;
+    margin-bottom: 16px;
+  }
+
+  .coupon-sign {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    color: #888;
+  }
+
+  .stamp {
+    position: absolute;
+    top: 20px; right: 20px;
+    width: 80px; height: 80px;
+    border: 4px solid var(--teal);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(15deg);
+    color: var(--teal);
+    font-size: 0.55rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    line-height: 1.4;
+    opacity: 0.9;
+  }
+
+  /* ===== REGALO 6: DETALLES VIRTUALES ===== */
+  #gift-detalles {
+    background: linear-gradient(135deg, #06D6A0, #A855F7);
+    padding: 80px 20px 60px;
+    text-align: center;
+  }
+
+  .detalles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: 30px auto;
+  }
+
+  .detalle-card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 24px;
+    padding: 30px 20px;
+    color: white;
+    transition: transform 0.3s, background 0.3s;
+    cursor: default;
+  }
+  .detalle-card:hover {
+    transform: translateY(-8px);
+    background: rgba(255,255,255,0.25);
+  }
+  .detalle-card .emoji { font-size: 3rem; display: block; margin-bottom: 12px; }
+  .detalle-card h3 { font-weight: 900; font-size: 1.1rem; margin-bottom: 8px; }
+  .detalle-card p { font-size: 0.9rem; opacity: 0.85; line-height: 1.6; }
+
+  /* ===== REGALO 7: DIBUJO DIGITAL ===== */
+  #gift-arte {
+    background: linear-gradient(135deg, #4FC3F7, #06D6A0);
+    padding: 80px 20px 60px;
+    text-align: center;
+  }
+
+  #arte-canvas {
+    display: block;
+    margin: 20px auto;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+    cursor: crosshair;
+    background: white;
+    max-width: 100%;
+  }
+
+  .arte-tools {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+
+  .color-pick {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 3px solid white;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .color-pick:hover, .color-pick.active { transform: scale(1.2); box-shadow: 0 0 0 3px white; }
+
+  .arte-btn {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+  }
+  .arte-btn:hover { background: rgba(255,255,255,0.35); }
+
+  /* ===== FUEGOS ARTIFICIALES BTN ===== */
+  .fireworks-btn {
+    display: block;
+    margin: 60px auto 20px;
+    background: linear-gradient(135deg, var(--yellow), var(--orange), var(--pink));
+    border: none;
+    color: white;
+    font-family: 'Pacifico', cursive;
+    font-size: 1.3rem;
+    padding: 18px 40px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(255,140,66,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    z-index: 10;
+  }
+  .fireworks-btn:hover {
+    transform: scale(1.05) translateY(-3px);
+    box-shadow: 0 16px 40px rgba(255,140,66,0.5);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .gifts-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .gift-card-inner { height: 180px; padding: 24px 16px; }
+    .gift-emoji { font-size: 2.5rem; }
+    .gift-name { font-size: 0.95rem; }
+    .gift-teaser { font-size: 0.75rem; }
+    .detalles-grid { grid-template-columns: 1fr 1fr; }
+    .photo-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Animación página al abrir */
+  @keyframes pageIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .gift-page.active { animation: pageIn 0.4s ease forwards; }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<!-- Audio (reemplaza el src con tu canción) -->
+<audio id="bg-music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Lightbox fotos -->
+<div id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="Foto">
+</div>
+
+<!-- Botón volver -->
+<button class="back-btn" id="back-btn" onclick="goBack()">← Volver a los regalos</button>
+
+<!-- Barra de música -->
+<div class="music-bar" id="music-bar" style="display:none">
+  <button class="music-btn" id="music-toggle" onclick="toggleMusic()">▶</button>
+  <div class="music-waves" id="music-waves">
+    <div class="wave-bar paused"></div>
+    <div class="wave-bar paused"></div>
+    <div class="wave-bar paused"></div>
+    <div class="wave-bar paused"></div>
+    <div class="wave-bar paused"></div>
+  </div>
+</div>
+
+<!-- ===== PÁGINA PRINCIPAL ===== -->
+<div id="main-page">
+  <div class="bg-bubbles" id="bg-bubbles"></div>
+
+  <div class="hero">
+    <div class="hero-badge">✨ Hoy es tu día especial ✨</div>
+    <h1 class="hero-title">¡Feliz<br>Cumpleaños<br>Mami! 🎂</h1>
+    <p class="hero-subtitle">Para la mujer más increíble del mundo</p>
+    <p class="hero-desc">Con todo mi amor, para ti 💖</p>
+  </div>
+
+  <div class="gifts-section">
+    <h2 class="gifts-title">🎁 ¡Tus regalos te esperan!</h2>
+    <p class="gifts-hint">Haz clic en cada caja para abrir tu sorpresa</p>
+
+    <div class="gifts-grid">
+
+      <div class="gift-card g1" onclick="openGift('galeria')">
+        <div class="gift-ribbon"></div>
+        <span class="gift-bow">🎀</span>
+        <div class="gift-card-inner">
+          <span class="gift-emoji">📸</span>
+          <span class="gift-name">Galería de Fotos</span>
+          <span class="gift-teaser">Nuestros momentos juntos</span>
+        </div>
+      </div>
+
+      <div class="gift-card g2" onclick="openGift('mariachi')">
+        <div class="gift-ribbon"></div>
+        <span class="gift-bow">🎀</span>
+        <div class="gift-card-inner">
+          <span class="gift-emoji">🎺</span>
+          <span class="gift-name">Serenata de Mariachis</span>
+          <span class="gift-teaser">Una canción con todo el corazón</span>
+        </div>
+      </div>
+
+      <div class="gift-card g4" onclick="openGift('flores')">
+        <div class="gift-ribbon"></div>
+        <span class="gift-bow">🎀</span>
+        <div class="gift-card-inner">
+          <span class="gift-emoji">🌸</span>
+          <span class="gift-name">Jardín de Flores</span>
+          <span class="gift-teaser">Un jardín digital solo para ti</span>
+        </div>
+      </div>
+
+      <div class="gift-card g5" onclick="openGift('cupon')">
+        <div class="gift-ribbon"></div>
+        <span class="gift-bow">🎀</span>
+        <div class="gift-card-inner">
+          <span class="gift-emoji">🍽️</span>
+          <span class="gift-name">Cupón para Comer</span>
+          <span class="gift-teaser">¡Una salida especial contigo!</span>
+        </div>
+      </div>
+
+      <div class="gift-card g6" onclick="openGift('detalles')">
+        <div class="gift-ribbon"></div>
+        <span class="gift-bow">🎀</span>
+        <div class="gift-card-inner">
+          <span class="gift-emoji">💝</span>
+          <span class="gift-name">Detalles Virtuales</span>
+          <span class="gift-teaser">Cariños que guardé para ti</span>
+        </div>
+      </div>
+
+      <div class="gift-card g7" onclick="openGift('arte')">
+        <div class="gift-ribbon"></div>
+        <span class="gift-bow">🎀</span>
+        <div class="gift-card-inner">
+          <span class="gift-emoji">🎨</span>
+          <span class="gift-name">Arte Digital</span>
+          <span class="gift-teaser">¡Pinta algo para mí, Mami!</span>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="fireworks-btn" onclick="launchFireworks()">🎆 ¡Lanzar Fuegos Artificiales!</button>
+  </div>
+</div>
+
+<!-- ===== REGALO 1: GALERÍA ===== -->
+<div class="gift-page" id="gift-galeria">
+  <div style="min-height:100vh; background:linear-gradient(135deg,#FF4E8B,#FF8C42,#FFD93D); padding:80px 20px 60px;">
+    <div class="gift-page-header">
+      <span class="gift-page-emoji">📸</span>
+      <h2 class="gift-page-title">Nuestra Galería</h2>
+      <p class="gift-page-subtitle">Cada foto guarda un pedazo de mi corazón, Mami</p>
+    </div>
+
+    <div class="photo-grid">
+      <!-- Reemplaza las divs photo-placeholder por <img src="tu-foto.jpg"> -->
+       <div class="photo-item" onclick="openLightbox(this)">
+  <img src="foto1.jpeg" alt="Foto 2">
+</div>
+        <div class="photo-item" onclick="openLightbox(this)">
+  <img src="foto2.jpeg" alt="Foto 2">
+</div>
+        <div class="photo-item" onclick="openLightbox(this)">
+  <img src="foto3.jpeg" alt="Foto 3">
+</div>
+        <div class="photo-item" onclick="openLightbox(this)">
+  <img src="foto4.jpeg" alt="Foto 4">
+</div>
+       <div class="photo-item" onclick="openLightbox(this)">
+  <img src="foto5.jpeg" alt="Foto 5">
+</div>
+        <div class="photo-item" onclick="openLightbox(this)">
+  <img src="foto6.jpeg" alt="Foto 6">
+</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REGALO 2: MARIACHIS ===== -->
+<div class="gift-page" id="gift-mariachi">
+  <div style="min-height:100vh; background:linear-gradient(135deg,#A855F7,#4FC3F7); padding:80px 20px 60px; text-align:center; position:relative; overflow:hidden;">
+
+    <div class="music-note-float" style="left:5%; top:20%; animation-delay:0s">🎵</div>
+    <div class="music-note-float" style="left:85%; top:30%; animation-delay:0.7s">🎶</div>
+    <div class="music-note-float" style="left:15%; top:60%; animation-delay:1.4s">🎵</div>
+    <div class="music-note-float" style="left:75%; top:70%; animation-delay:0.3s">🎶</div>
+    <div class="music-note-float" style="left:50%; top:80%; animation-delay:1s">🎵</div>
+
+    <div class="gift-page-header">
+      <span class="gift-page-emoji">🎺</span>
+      <h2 class="gift-page-title">Tu Serenata</h2>
+      <p class="gift-page-subtitle">Con toda la pasión de los mariachis, solo para ti</p>
+    </div>
+
+    <!-- SVG Mariachis -->
+    <div class="mariachi-svg-container">
+      <svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:500px;">
+        <!-- Mariachi 1 -->
+        <g transform="translate(80,30)">
+          <!-- Sombrero -->
+          <ellipse cx="50" cy="28" rx="44" ry="10" fill="#1a0a2e"/>
+          <rect x="20" y="10" width="60" height="20" rx="6" fill="#1a0a2e"/>
+          <!-- Cabeza -->
+          <circle cx="50" cy="55" r="22" fill="#FBBF85"/>
+          <!-- Ojos -->
+          <circle cx="43" cy="50" r="3" fill="#333"/>
+          <circle cx="57" cy="50" r="3" fill="#333"/>
+          <!-- Bigote -->
+          <path d="M40 60 Q50 67 60 60" stroke="#333" stroke-width="2" fill="none"/>
+          <!-- Traje -->
+          <rect x="25" y="77" width="50" height="70" rx="8" fill="#1a0a2e"/>
+          <!-- Corbata dorada -->
+          <polygon points="50,80 45,85 50,110 55,85" fill="#FFD93D"/>
+          <!-- Adorno en traje -->
+          <circle cx="38" cy="90" r="4" fill="#FFD93D"/>
+          <circle cx="62" cy="90" r="4" fill="#FFD93D"/>
+          <!-- Brazos -->
+          <rect x="5" y="80" width="20" height="12" rx="6" fill="#1a0a2e" transform="rotate(-30,15,86)"/>
+          <rect x="75" y="80" width="20" height="12" rx="6" fill="#1a0a2e" transform="rotate(30,85,86)"/>
+          <!-- Manos -->
+          <circle cx="10" cy="100" r="8" fill="#FBBF85"/>
+          <circle cx="90" cy="100" r="8" fill="#FBBF85"/>
+          <!-- Trompeta -->
+          <rect x="88" y="94" width="36" height="8" rx="4" fill="#FFD93D"/>
+          <ellipse cx="128" cy="98" rx="10" ry="14" fill="#FFD93D" opacity="0.7"/>
+          <!-- Piernas -->
+          <rect x="30" y="145" width="16" height="40" rx="6" fill="#1a0a2e"/>
+          <rect x="54" y="145" width="16" height="40" rx="6" fill="#1a0a2e"/>
+          <!-- Zapatos -->
+          <ellipse cx="38" cy="186" rx="12" ry="6" fill="#111"/>
+          <ellipse cx="62" cy="186" rx="12" ry="6" fill="#111"/>
+        </g>
+
+        <!-- Mariachi 2 (guitarra) -->
+        <g transform="translate(220,20)">
+          <ellipse cx="50" cy="28" rx="44" ry="10" fill="#1a0a2e"/>
+          <rect x="20" y="10" width="60" height="20" rx="6" fill="#1a0a2e"/>
+          <circle cx="50" cy="55" r="22" fill="#FBBF85"/>
+          <circle cx="43" cy="50" r="3" fill="#333"/>
+          <circle cx="57" cy="50" r="3" fill="#333"/>
+          <path d="M40 60 Q50 67 60 60" stroke="#333" stroke-width="2" fill="none"/>
+          <rect x="25" y="77" width="50" height="70" rx="8" fill="#7C3AED"/>
+          <polygon points="50,80 45,85 50,110 55,85" fill="#FFD93D"/>
+          <circle cx="38" cy="90" r="4" fill="#FFD93D"/>
+          <circle cx="62" cy="90" r="4" fill="#FFD93D"/>
+          <rect x="5" y="80" width="20" height="12" rx="6" fill="#7C3AED" transform="rotate(-30,15,86)"/>
+          <rect x="75" y="80" width="20" height="12" rx="6" fill="#7C3AED" transform="rotate(30,85,86)"/>
+          <circle cx="10" cy="100" r="8" fill="#FBBF85"/>
+          <circle cx="90" cy="100" r="8" fill="#FBBF85"/>
+          <!-- Guitarra -->
+          <ellipse cx="6" cy="106" rx="16" ry="20" fill="#92400E"/>
+          <ellipse cx="6" cy="106" rx="10" ry="7" fill="#78350F"/>
+          <rect x="2" y="75" width="8" height="36" rx="4" fill="#92400E"/>
+          <rect x="0" y="70" width="12" height="8" rx="2" fill="#78350F"/>
+          <line x1="6" y1="78" x2="6" y2="118" stroke="#FFD93D" stroke-width="1"/>
+          <line x1="4" y1="78" x2="4" y2="118" stroke="#FFD93D" stroke-width="1"/>
+          <line x1="8" y1="78" x2="8" y2="118" stroke="#FFD93D" stroke-width="1"/>
+          <rect x="30" y="145" width="16" height="40" rx="6" fill="#7C3AED"/>
+          <rect x="54" y="145" width="16" height="40" rx="6" fill="#7C3AED"/>
+          <ellipse cx="38" cy="186" rx="12" ry="6" fill="#111"/>
+          <ellipse cx="62" cy="186" rx="12" ry="6" fill="#111"/>
+        </g>
+
+        <!-- Mariachi 3 -->
+        <g transform="translate(360,30)">
+          <ellipse cx="50" cy="28" rx="44" ry="10" fill="#1a0a2e"/>
+          <rect x="20" y="10" width="60" height="20" rx="6" fill="#1a0a2e"/>
+          <circle cx="50" cy="55" r="22" fill="#FBBF85"/>
+          <circle cx="43" cy="50" r="3" fill="#333"/>
+          <circle cx="57" cy="50" r="3" fill="#333"/>
+          <path d="M40 60 Q50 67 60 60" stroke="#333" stroke-width="2" fill="none"/>
+          <rect x="25" y="77" width="50" height="70" rx="8" fill="#1a0a2e"/>
+          <polygon points="50,80 45,85 50,110 55,85" fill="#FFD93D"/>
+          <circle cx="38" cy="90" r="4" fill="#FFD93D"/>
+          <circle cx="62" cy="90" r="4" fill="#FFD93D"/>
+          <rect x="5" y="80" width="20" height="12" rx="6" fill="#1a0a2e" transform="rotate(-30,15,86)"/>
+          <rect x="75" y="80" width="20" height="12" rx="6" fill="#1a0a2e" transform="rotate(30,85,86)"/>
+          <circle cx="10" cy="100" r="8" fill="#FBBF85"/>
+          <circle cx="90" cy="100" r="8" fill="#FBBF85"/>
+          <!-- Violín -->
+          <ellipse cx="94" cy="100" rx="10" ry="18" fill="#92400E"/>
+          <rect x="90" y="75" width="8" height="30" rx="3" fill="#78350F"/>
+          <line x1="94" y1="78" x2="94" y2="115" stroke="#FFD93D" stroke-width="1"/>
+          <!-- Arco -->
+          <line x1="75" y1="88" x2="110" y2="78" stroke="#DDD" stroke-width="2"/>
+          <rect x="30" y="145" width="16" height="40" rx="6" fill="#1a0a2e"/>
+          <rect x="54" y="145" width="16" height="40" rx="6" fill="#1a0a2e"/>
+          <ellipse cx="38" cy="186" rx="12" ry="6" fill="#111"/>
+          <ellipse cx="62" cy="186" rx="12" ry="6" fill="#111"/>
+        </g>
+
+        <!-- Estrellas decorativas -->
+        <text x="30" y="40" font-size="18" opacity="0.7">⭐</text>
+        <text x="460" y="50" font-size="18" opacity="0.7">⭐</text>
+        <text x="240" y="270" font-size="14" opacity="0.6">🌟</text>
+      </svg>
+    </div>
+
+<!-- Carrusel de Videos -->
+<div class="video-carousel" style="display: flex; overflow-x: auto; gap: 20px; padding: 20px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; max-width: 100%; justify-content: center;">
+  
+  <!-- Video 1 -->
+ <div style="flex: 0 0 80%; max-width: 500px; scroll-snap-align: center; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.3); border: 4px solid rgba(255,255,255,0.2);">
+  <iframe 
+    width="100%" 
+    height="300" 
+    src="https://www.youtube-nocookie.com/embed/Jn-9l4Vyrbk" 
+    frameborder="0" 
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+    allowfullscreen>
+  </iframe>
+</div>
+
+</div>
+
+</div>
+    <div style="max-width:500px; margin:20px auto; background:rgba(255,255,255,0.15); border-radius:20px; padding:24px; border:1px solid rgba(255,255,255,0.3);">
+      <p style="color:white; font-family:'Dancing Script',cursive; font-size:1.4rem; line-height:1.8;">
+        "Estas mañanitas que cantaba el rey David, hoy por ser tu cumpleaños te las cantamos aquí. Despierta, mi bien, despierta, mira que ya amaneció. Ya los pajaritos cantan, la luna ya se metió… ¡Feliz cumpleaños, Mami! 🌹"
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REGALO 3: VIDEO ===== -->
+<div class="gift-page" id="gift-video">
+  <div style="min-height:100vh; background:linear-gradient(135deg,#06D6A0,#4FC3F7); padding:80px 20px 60px; text-align:center;">
+    <div class="gift-page-header">
+      <span class="gift-page-emoji">🎬</span>
+      <h2 class="gift-page-title">Mi Mensaje para Ti</h2>
+      <p class="gift-page-subtitle">Palabras que salen del corazón</p>
+    </div>
+
+    <div class="video-frame" style="max-width:700px; margin:30px auto;">
+      <!-- Reemplaza con: <video controls src="tu-video.mp4"></video> -->
+      <div class="video-placeholder-inner">
+        <span>🎬</span>
+        <p>Tu video va aquí</p>
+        <small>Reemplaza esta sección con tu archivo de video o URL</small>
+      </div>
+    </div>
+
+    <div style="max-width:600px; margin:30px auto; background:rgba(255,255,255,0.15); backdrop-filter:blur(10px); border-radius:24px; padding:32px; border:1px solid rgba(255,255,255,0.3); text-align:left;">
+      <p style="font-family:'Dancing Script',cursive; font-size:1.6rem; color:white; margin-bottom:16px;">✉️ Mi carta para ti, Mami:</p>
+      <p style="color:rgba(255,255,255,0.9); line-height:1.9; font-size:1.05rem;">
+        Mami, hoy quiero que sepas cuánto te amo. Gracias por cada abrazo cuando más lo necesitaba, por cada consejo que guardé en el corazón, por tu sonrisa que ilumina cualquier cuarto. No hay palabras suficientes para decirte lo mucho que significas para mí. Hoy es tu día y quiero que lo sientas especial, porque tú eres la persona más especial de mi vida. ¡Te amo con todo mi corazón! 💖
+      </p>
+      <p style="font-family:'Dancing Script',cursive; font-size:1.3rem; color:var(--yellow); margin-top:20px; text-align:right;">
+        — Tu hijo/a que te adora 🌟
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REGALO 4: FLORES ===== -->
+<div class="gift-page" id="gift-flores">
+  <div style="min-height:100vh; background:linear-gradient(135deg,#FFD93D,#FF8C42); padding:80px 20px 60px; text-align:center;">
+    <div class="gift-page-header">
+      <span class="gift-page-emoji">🌸</span>
+      <h2 class="gift-page-title">Tu Jardín Digital</h2>
+      <p class="gift-page-subtitle">Flores que nunca se marchitan, igual que mi amor</p>
+    </div>
+
+    <canvas id="flores-canvas" width="700" height="380" style="display:block; margin:0 auto; max-width:100%; border-radius:20px; box-shadow:0 12px 40px rgba(0,0,0,0.2);"></canvas>
+
+    <div class="flores-msg">
+      🌷 "Cada flor de este jardín representa un momento tuyo que guardo en mi memoria. Tu ternura, tu fuerza, tu alegría… tú eres la flor más hermosa de todas, Mami." 🌷
+    </div>
+  </div>
+</div>
+
+<!-- ===== REGALO 5: CUPÓN ===== -->
+<div class="gift-page" id="gift-cupon">
+  <div style="min-height:100vh; background:linear-gradient(135deg,#FF4E8B,#A855F7); padding:80px 20px 60px; text-align:center;">
+    <div class="gift-page-header">
+      <span class="gift-page-emoji">🍽️</span>
+      <h2 class="gift-page-title">Tu Cupón Especial</h2>
+      <p class="gift-page-subtitle">¡Una salida que no olvidarás!</p>
+    </div>
+
+    <div class="coupon-container">
+      <div class="coupon">
+        <div class="stamp">VÁLIDO<br>PARA<br>SIEMPRE<br>💖</div>
+        <div class="coupon-top">
+          <h2>¡CUPÓN!</h2>
+          <p>Regalo oficial de tu hijo/a con amor 💝</p>
+        </div>
+        <div class="coupon-dots">
+          <div class="coupon-dot"></div>
+        </div>
+        <div class="coupon-bottom">
+          <span class="coupon-emoji">🥂</span>
+          <p class="coupon-desc">Cena Especial para dos</p>
+          <p class="coupon-detail">
+            Este cupón te da derecho a una salida a comer juntos al restaurante que tú elijas. Yo pago todo, tú solo tienes que pedir lo que más se te antoje. 🍝
+          </p>
+          <div class="coupon-code">MAMI2025</div>
+          <p style="color:#aaa; font-size:0.8rem; margin-bottom:12px;">🗓️ Fecha: cuando quieras, solo avísame</p>
+          <p class="coupon-sign">Con todo mi amor — Tu hijo/a 💖</p>
+        </div>
+      </div>
+
+      <button class="arte-btn" onclick="printCoupon()" style="margin-top:20px; font-size:1rem; padding:12px 28px;">
+        🖨️ Guardar / Imprimir
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REGALO 6: DETALLES VIRTUALES ===== -->
+<div class="gift-page" id="gift-detalles">
+  <div style="min-height:100vh; background:linear-gradient(135deg,#06D6A0,#A855F7); padding:80px 20px 60px; text-align:center;">
+    <div class="gift-page-header">
+      <span class="gift-page-emoji">💝</span>
+      <h2 class="gift-page-title">Detalles con Amor</h2>
+      <p class="gift-page-subtitle">Cariños virtuales que guardé especialmente para ti</p>
+    </div>
+
+    <div class="detalles-grid">
+      <div class="detalle-card">
+        <span class="emoji">🤗</span>
+        <h3>Un Abrazo Virtual</h3>
+        <p>Te mando el abrazo más largo y apretado del mundo. ¡Siente el calor de mi corazón!</p>
+      </div>
+      <div class="detalle-card">
+        <span class="emoji">💌</span>
+        <h3>Una Carta de Amor</h3>
+        <p>Eres la mamá más increíble que existe. Gracias por todo lo que das sin pedir nada a cambio.</p>
+      </div>
+      <div class="detalle-card">
+        <span class="emoji">☕</span>
+        <h3>Un Café Imaginario</h3>
+        <p>Imagina que estamos juntos tomando café y charlando como cuando era pequeño/a. ¡Te extraño!</p>
+      </div>
+      <div class="detalle-card">
+        <span class="emoji">🌟</span>
+        <h3>Una Estrella para Ti</h3>
+        <p>Esta noche mira las estrellas. La más brillante de todas lleva tu nombre, Mami.</p>
+      </div>
+      <div class="detalle-card">
+        <span class="emoji">🌹</span>
+        <h3>Un Ramo de Rosas</h3>
+        <p>🌹🌹🌹🌹🌹🌹🌹🌹🌹 Nueve rosas, una por cada razón por la que eres la mejor del mundo.</p>
+      </div>
+      <div class="detalle-card">
+        <span class="emoji">🎁</span>
+        <h3>Una Promesa</h3>
+        <p>Te prometo estar siempre aquí para ti, igual que tú siempre has estado para mí. ¡Te amo!</p>
+      </div>
+    </div>
+
+    <!-- Botón de corazones voladores -->
+    <button class="arte-btn" onclick="launchHearts()" style="margin-top:30px; font-size:1.1rem; padding:14px 32px;">
+      💖 ¡Enviar Corazones!
+    </button>
+  </div>
+</div>
+
+<!-- ===== REGALO 7: ARTE DIGITAL ===== -->
+<div class="gift-page" id="gift-arte">
+  <div style="min-height:100vh; background:linear-gradient(135deg,#4FC3F7,#06D6A0); padding:80px 20px 60px; text-align:center;">
+    <div class="gift-page-header">
+      <span class="gift-page-emoji">🎨</span>
+      <h2 class="gift-page-title">¡Pinta tu Arte!</h2>
+      <p class="gift-page-subtitle">Mami, este lienzo es tuyo — ¡exprésate!</p>
+    </div>
+
+    <div class="arte-tools">
+      <div class="color-pick active" style="background:#FF4E8B;" data-color="#FF4E8B" onclick="setColor(this)"></div>
+      <div class="color-pick" style="background:#A855F7;" data-color="#A855F7" onclick="setColor(this)"></div>
+      <div class="color-pick" style="background:#4FC3F7;" data-color="#4FC3F7" onclick="setColor(this)"></div>
+      <div class="color-pick" style="background:#FFD93D;" data-color="#FFD93D" onclick="setColor(this)"></div>
+      <div class="color-pick" style="background:#06D6A0;" data-color="#06D6A0" onclick="setColor(this)"></div>
+      <div class="color-pick" style="background:#FF8C42;" data-color="#FF8C42" onclick="setColor(this)"></div>
+      <div class="color-pick" style="background:#1a0a2e;" data-color="#1a0a2e" onclick="setColor(this)"></div>
+      <div class="color-pick" style="background:#FFFFFF; border-color:#ccc;" data-color="#FFFFFF" onclick="setColor(this)"></div>
+      <button class="arte-btn" onclick="clearCanvas()">🗑️ Borrar</button>
+      <button class="arte-btn" onclick="downloadArte()">💾 Guardar</button>
+    </div>
+
+    <canvas id="arte-canvas" width="700" height="380"
+      style="display:block; margin:0 auto; max-width:100%; border-radius:20px; box-shadow:0 12px 40px rgba(0,0,0,0.2); cursor:crosshair;">
+    </canvas>
+
+    <p style="color:rgba(255,255,255,0.8); margin-top:16px; font-size:0.95rem;">
+      🖌️ ¡Usa el dedo o el mouse para pintar algo lindo!
+    </p>
+  </div>
+</div>
+
+
+<script>
+// ===== CURSOR PERSONALIZADO =====
+const cursor = document.getElementById('cursor');
+const colors = ['#FF4E8B','#A855F7','#FFD93D','#06D6A0','#4FC3F7','#FF8C42'];
+let colorIdx = 0;
+
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+
+  const trail = document.createElement('div');
+  trail.className = 'cursor-trail';
+  trail.style.left = e.clientX + 'px';
+  trail.style.top = e.clientY + 'px';
+  trail.style.background = colors[colorIdx % colors.length];
+  trail.style.width = trail.style.height = (Math.random() * 8 + 4) + 'px';
+  document.body.appendChild(trail);
+  colorIdx++;
+  setTimeout(() => trail.remove(), 500);
+});
+
+// ===== BURBUJAS DE FONDO =====
+const bubblesContainer = document.getElementById('bg-bubbles');
+const bubbleColors = ['#FF4E8B','#A855F7','#FFD93D','#06D6A0','#4FC3F7','#FF8C42'];
+for (let i = 0; i < 18; i++) {
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  const size = Math.random() * 120 + 40;
+  b.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random()*100}%;
+    background:${bubbleColors[Math.floor(Math.random()*bubbleColors.length)]};
+    animation-duration:${Math.random()*12+8}s;
+    animation-delay:${Math.random()*6}s;
+  `;
+  bubblesContainer.appendChild(b);
+}
+
+// ===== CONFETI =====
+const confCanvas = document.getElementById('confetti-canvas');
+const confCtx = confCanvas.getContext('2d');
+confCanvas.width = window.innerWidth;
+confCanvas.height = window.innerHeight;
+window.addEventListener('resize', () => {
+  confCanvas.width = window.innerWidth;
+  confCanvas.height = window.innerHeight;
+});
+
+const confColors = ['#FF4E8B','#A855F7','#FFD93D','#06D6A0','#4FC3F7','#FF8C42','#FFFFFF'];
+let confettiPieces = [];
+let confettiActive = true;
+
+function createConfetti(n = 3) {
+  for (let i = 0; i < n; i++) {
+    confettiPieces.push({
+      x: Math.random() * confCanvas.width,
+      y: -10,
+      w: Math.random() * 12 + 6,
+      h: Math.random() * 6 + 4,
+      color: confColors[Math.floor(Math.random() * confColors.length)],
+      speed: Math.random() * 2.5 + 1,
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.15,
+      drift: (Math.random() - 0.5) * 1.5
+    });
+  }
+}
+
+function drawConfetti() {
+  confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+  confettiPieces.forEach((p, i) => {
+    confCtx.save();
+    confCtx.translate(p.x, p.y);
+    confCtx.rotate(p.angle);
+    confCtx.fillStyle = p.color;
+    confCtx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+    confCtx.restore();
+    p.y += p.speed;
+    p.x += p.drift;
+    p.angle += p.spin;
+    if (p.y > confCanvas.height + 20) confettiPieces.splice(i, 1);
+  });
+  if (confettiActive) createConfetti(2);
+  requestAnimationFrame(drawConfetti);
+}
+drawConfetti();
+
+// ===== FUEGOS ARTIFICIALES =====
+let fwPieces = [];
+function launchFireworks() {
+  for (let burst = 0; burst < 8; burst++) {
+    setTimeout(() => {
+      const cx = Math.random() * confCanvas.width;
+      const cy = Math.random() * (confCanvas.height * 0.6) + 60;
+      const color = confColors[Math.floor(Math.random() * confColors.length)];
+      for (let p = 0; p < 60; p++) {
+        const angle = (Math.PI * 2 * p) / 60;
+        const speed = Math.random() * 6 + 2;
+        fwPieces.push({
+          x: cx, y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1, color,
+          size: Math.random() * 4 + 2
+        });
+      }
+    }, burst * 200);
+  }
+}
+
+function drawFireworks() {
+  fwPieces.forEach((p, i) => {
+    confCtx.save();
+    confCtx.globalAlpha = p.alpha;
+    confCtx.fillStyle = p.color;
+    confCtx.beginPath();
+    confCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    confCtx.fill();
+    confCtx.restore();
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.15;
+    p.alpha -= 0.02;
+    if (p.alpha <= 0) fwPieces.splice(i, 1);
+  });
+  requestAnimationFrame(drawFireworks);
+}
+drawFireworks();
+
+// ===== CORAZONES =====
+function launchHearts() {
+  for (let i = 0; i < 30; i++) {
+    setTimeout(() => {
+      const heart = document.createElement('div');
+      heart.style.cssText = `
+        position:fixed; z-index:9999; pointer-events:none;
+        font-size:${Math.random()*24+16}px;
+        left:${Math.random()*100}vw;
+        bottom:0;
+        animation: heartRise ${Math.random()*2+2}s ease-out forwards;
+      `;
+      heart.textContent = ['💖','💝','💗','💓','💞'][Math.floor(Math.random()*5)];
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }, i * 80);
+  }
+}
+
+const heartStyle = document.createElement('style');
+heartStyle.textContent = `
+  @keyframes heartRise {
+    to { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+  }
+`;
+document.head.appendChild(heartStyle);
+
+// ===== NAVEGACIÓN =====
+let currentPage = null;
+
+function openGift(id) {
+  document.getElementById('main-page').style.display = 'none';
+  document.querySelectorAll('.gift-page').forEach(p => p.classList.remove('active'));
+  document.getElementById('gift-' + id).classList.add('active');
+  document.getElementById('back-btn').classList.add('visible');
+  document.getElementById('music-bar').style.display = 'flex';
+  currentPage = id;
+  window.scrollTo(0, 0);
+
+  if (id === 'flores') drawFlores();
+  if (id === 'arte') initArteCanvas();
+}
+
+function goBack() {
+  document.querySelectorAll('.gift-page').forEach(p => p.classList.remove('active'));
+  document.getElementById('main-page').style.display = 'block';
+  document.getElementById('back-btn').classList.remove('visible');
+  document.getElementById('music-bar').style.display = 'none';
+  window.scrollTo(0, 0);
+}
+
+// ===== MÚSICA =====
+const bgMusic = document.getElementById('bg-music');
+let musicPlaying = false;
+
+function toggleMusic() {
+  const btn = document.getElementById('music-toggle');
+  const waves = document.querySelectorAll('.wave-bar');
+  if (musicPlaying) {
+    bgMusic.pause();
+    btn.textContent = '▶';
+    waves.forEach(w => w.classList.add('paused'));
+    musicPlaying = false;
+  } else {
+    bgMusic.play().catch(() => {});
+    btn.textContent = '⏸';
+    waves.forEach(w => w.classList.remove('paused'));
+    musicPlaying = true;
+  }
+}
+
+// ===== MARIACHI AUDIO =====
+const mariachiAudio = document.getElementById('mariachi-audio');
+let mariachiPlaying = false;
+
+function toggleMariachi() {
+  const btn = document.getElementById('mariachi-play-btn');
+  if (mariachiPlaying) {
+    mariachiAudio.pause();
+    btn.textContent = '▶';
+    mariachiPlaying = false;
+  } else {
+    mariachiAudio.play().catch(() => {
+      btn.textContent = '🎵';
+      setTimeout(() => btn.textContent = '▶', 1500);
+    });
+    btn.textContent = '⏸';
+    mariachiPlaying = true;
+  }
+}
+
+// ===== GALERÍA / LIGHTBOX =====
+function openLightbox(item) {
+  const img = item.querySelector('img');
+  if (!img) return;
+  document.getElementById('lightbox-img').src = img.src;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+
+// ===== FLORES DIGITALES =====
+function drawFlores() {
+  const canvas = document.getElementById('flores-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = Math.min(700, window.innerWidth - 40);
+  canvas.height = 380;
+
+  const bg = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+  bg.addColorStop(0, '#fff9e6');
+  bg.addColorStop(1, '#ffe0cc');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  const flowers = [
+    { x: 90,  y: 260, r: 38, color: '#FF4E8B', center: '#FFD93D', petals: 8 },
+    { x: 220, y: 230, r: 30, color: '#A855F7', center: '#FFD93D', petals: 7 },
+    { x: 350, y: 250, r: 42, color: '#FF8C42', center: '#FFD93D', petals: 8 },
+    { x: 490, y: 235, r: 32, color: '#06D6A0', center: '#FFD93D', petals: 6 },
+    { x: 610, y: 255, r: 36, color: '#4FC3F7', center: '#FFD93D', petals: 8 },
+    { x: 155, y: 310, r: 22, color: '#FFD93D', center: '#FF4E8B', petals: 5 },
+    { x: 415, y: 300, r: 20, color: '#FF4E8B', center: '#A855F7', petals: 6 },
+    { x: 550, y: 305, r: 18, color: '#A855F7', center: '#06D6A0', petals: 5 },
+  ];
+
+  // Tallos
+  flowers.forEach(f => {
+    ctx.beginPath();
+    ctx.moveTo(f.x, f.y);
+    ctx.bezierCurveTo(f.x + 15, f.y + 30, f.x - 10, f.y + 50, f.x, f.y + 80);
+    ctx.strokeStyle = '#4CAF50';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Hojita
+    ctx.beginPath();
+    ctx.ellipse(f.x + 12, f.y + 50, 12, 6, Math.PI / 4, 0, Math.PI * 2);
+    ctx.fillStyle = '#66BB6A';
+    ctx.fill();
+  });
+
+  // Pasto
+  for (let i = 0; i < canvas.width; i += 18) {
+    ctx.beginPath();
+    ctx.moveTo(i, canvas.height);
+    ctx.bezierCurveTo(i + 4, canvas.height - 24, i - 4, canvas.height - 24, i, canvas.height - 40);
+    ctx.strokeStyle = `hsl(${100 + Math.random()*30},60%,45%)`;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+
+  // Flores
+  flowers.forEach(f => {
+    for (let i = 0; i < f.petals; i++) {
+      const angle = (Math.PI * 2 * i) / f.petals;
+      ctx.save();
+      ctx.translate(f.x, f.y);
+      ctx.rotate(angle);
+      ctx.beginPath();
+      ctx.ellipse(0, -f.r * 0.65, f.r * 0.42, f.r * 0.7, 0, 0, Math.PI * 2);
+      ctx.fillStyle = f.color;
+      ctx.globalAlpha = 0.9;
+      ctx.fill();
+      ctx.restore();
+    }
+    // Centro
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, f.r * 0.32, 0, Math.PI * 2);
+    ctx.fillStyle = f.center;
+    ctx.globalAlpha = 1;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, f.r * 0.18, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(0,0,0,0.15)';
+    ctx.fill();
+  });
+
+  // Mariposas
+  [[130, 130], [360, 110], [540, 140]].forEach(([bx, by]) => {
+    const bColor = confColors[Math.floor(Math.random() * confColors.length)];
+    ctx.save();
+    ctx.translate(bx, by);
+    ctx.beginPath();
+    ctx.ellipse(-14, -6, 14, 9, -0.5, 0, Math.PI * 2);
+    ctx.fillStyle = bColor; ctx.globalAlpha = 0.7; ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(14, -6, 14, 9, 0.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(0, 0); ctx.lineTo(0, -18);
+    ctx.strokeStyle = '#333'; ctx.lineWidth = 1.5; ctx.globalAlpha = 1; ctx.stroke();
+    ctx.restore();
+  });
+
+  // Texto decorativo
+  ctx.font = 'bold 18px Nunito, sans-serif';
+  ctx.fillStyle = '#FF4E8B';
+  ctx.globalAlpha = 0.8;
+  ctx.fillText('🌸 Para ti, Mami 🌸', canvas.width / 2 - 85, 40);
+  ctx.globalAlpha = 1;
+}
+
+// ===== CUPÓN IMPRIMIR =====
+function printCoupon() {
+  window.print();
+}
+
+// ===== CANVAS DE ARTE =====
+let artCtx, artDrawing = false, artColor = '#FF4E8B', artLastX, artLastY;
+
+function initArteCanvas() {
+  const canvas = document.getElementById('arte-canvas');
+  if (canvas._initialized) return;
+  canvas._initialized = true;
+  canvas.width = Math.min(700, window.innerWidth - 40);
+  canvas.height = 380;
+  artCtx = canvas.getContext('2d');
+  artCtx.fillStyle = '#fff';
+  artCtx.fillRect(0, 0, canvas.width, canvas.height);
+  artCtx.lineCap = 'round';
+  artCtx.lineJoin = 'round';
+
+  // Mouse
+  canvas.addEventListener('mousedown', e => { artDrawing = true; [artLastX, artLastY] = getPos(e, canvas); });
+  canvas.addEventListener('mousemove', e => { if (artDrawing) draw(e, canvas); });
+  canvas.addEventListener('mouseup', () => artDrawing = false);
+  canvas.addEventListener('mouseleave', () => artDrawing = false);
+
+  // Touch
+  canvas.addEventListener('touchstart', e => {
+    e.preventDefault(); artDrawing = true;
+    [artLastX, artLastY] = getPos(e.touches[0], canvas);
+  });
+  canvas.addEventListener('touchmove', e => {
+    e.preventDefault(); if (artDrawing) draw(e.touches[0], canvas);
+  });
+  canvas.addEventListener('touchend', () => artDrawing = false);
+}
+
+function getPos(e, canvas) {
+  const r = canvas.getBoundingClientRect();
+  return [e.clientX - r.left, e.clientY - r.top];
+}
+
+function draw(e, canvas) {
+  const [x, y] = getPos(e, canvas);
+  artCtx.beginPath();
+  artCtx.moveTo(artLastX, artLastY);
+  artCtx.lineTo(x, y);
+  artCtx.strokeStyle = artColor;
+  artCtx.lineWidth = 5;
+  artCtx.stroke();
+  [artLastX, artLastY] = [x, y];
+}
+
+function setColor(el) {
+  document.querySelectorAll('.color-pick').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  artColor = el.dataset.color;
+}
+
+function clearCanvas() {
+  if (!artCtx) return;
+  const canvas = document.getElementById('arte-canvas');
+  artCtx.fillStyle = '#fff';
+  artCtx.fillRect(0, 0, canvas.width, canvas.height);
+}
+
+function downloadArte() {
+  const canvas = document.getElementById('arte-canvas');
+  const link = document.createElement('a');
+  link.download = 'arte-de-mami.png';
+  link.href = canvas.toDataURL();
+  link.click();
+}
+</script>
+</body>
+</html>
